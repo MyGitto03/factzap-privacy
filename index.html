@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — FactZap by AByte Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c842;
+    --gold-dim: rgba(245,200,66,0.12);
+    --gold-border: rgba(245,200,66,0.25);
+    --bg: #0a0a0c;
+    --surface: #111115;
+    --surface2: #18181e;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0f0;
+    --muted: #888;
+    --soft: #bbb;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Background texture ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245,200,66,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 90% 80%, rgba(245,200,66,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Header ── */
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 60px 24px 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 100px;
+    padding: 8px 20px 8px 12px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .header-meta {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  .header-meta strong {
+    color: var(--soft);
+  }
+
+  /* ── Layout ── */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+
+  .toc-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .toc ol {
+    padding-left: 18px;
+    color: var(--soft);
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .toc a {
+    color: var(--soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .toc a:hover { color: var(--gold); }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 44px;
+    animation: fadeUp 0.5s ease both;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: border-color 0.3s;
+  }
+
+  .section:hover {
+    border-color: var(--gold-border);
+  }
+
+  .section-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    color: var(--soft);
+    margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  ul, ol {
+    color: var(--soft);
+    padding-left: 20px;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    line-height: 1.65;
+  }
+
+  /* ── Highlight boxes ── */
+  .highlight-box {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .highlight-box .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Contact card ── */
+  .contact-card {
+    background: linear-gradient(135deg, var(--gold-dim), transparent);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 16px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .contact-row:first-child { padding-top: 0; }
+
+  .contact-label {
+    color: var(--muted);
+    font-size: 12px;
+    min-width: 80px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .contact-value {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .contact-value a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ── Footer ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 32px 24px 48px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* ── Effective date badge ── */
+  .date-badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-family: 'DM Sans', monospace;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    .section { padding: 22px 18px; }
+    .toc { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo-badge">
+    <div class="logo-icon">🧠</div>
+    <span class="logo-text">FactZap</span>
+  </div>
+  <h1>Privacy <span>Policy</span></h1>
+  <div class="header-meta">
+    Developed by <strong>AByte Studio</strong> &nbsp;·&nbsp; Asadullah &nbsp;·&nbsp; Pakistan
+  </div>
+</header>
+
+<!-- Main content -->
+<div class="container">
+
+  <div style="text-align:center; margin-bottom: 36px;">
+    <div class="date-badge">📅 Effective Date: June 1, 2025 &nbsp;|&nbsp; Last Updated: May 2026</div>
+    <p style="color:var(--muted); font-size:13px; max-width:520px; margin: 0 auto;">
+      This Privacy Policy explains how FactZap collects, uses, and protects your information.
+      By using FactZap, you agree to the terms described below.
+    </p>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <div class="toc-title">📋 Table of Contents</div>
+    <ol>
+      <li><a href="#s1">Information We Collect</a></li>
+      <li><a href="#s2">How We Use Your Information</a></li>
+      <li><a href="#s3">Third-Party Services (AdMob & Google)</a></li>
+      <li><a href="#s4">Data Storage</a></li>
+      <li><a href="#s5">Children's Privacy</a></li>
+      <li><a href="#s6">Your Rights & Data Deletion</a></li>
+      <li><a href="#s7">Data Security</a></li>
+      <li><a href="#s8">Changes to This Policy</a></li>
+      <li><a href="#s9">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section" id="s1">
+    <div class="section-number">01</div>
+    <h2>Information We Collect</h2>
+    <p>FactZap is designed with your privacy in mind. We collect minimal data necessary to provide a great experience.</p>
+
+    <p><strong style="color:var(--text);">Information stored locally on your device:</strong></p>
+    <ul>
+      <li>Your display name (entered during onboarding)</li>
+      <li>Your selected favourite categories</li>
+      <li>Your daily learning streak and total facts learned</li>
+      <li>Facts you have saved to your personal collection</li>
+      <li>Your notification preferences and settings</li>
+      <li>Your dark/light mode preference</li>
+      <li>Quiz scores and progress</li>
+    </ul>
+
+    <div class="highlight-box">
+      <span class="icon">🔒</span>
+      <span>All of the above is stored <strong>only on your device</strong> using local storage. It is never transmitted to our servers or any third party by us.</span>
+    </div>
+
+    <p><strong style="color:var(--text);">Information collected automatically by third-party services:</strong></p>
+    <ul>
+      <li>Device information (model, OS version, screen size)</li>
+      <li>Advertising ID (used by Google AdMob for ad targeting)</li>
+      <li>App usage data (collected by Google Play Services)</li>
+      <li>IP address (collected by Google's advertising network)</li>
+    </ul>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section" id="s2">
+    <div class="section-number">02</div>
+    <h2>How We Use Your Information</h2>
+    <p>We use the information to:</p>
+    <ul>
+      <li>Personalise your FactZap experience (name, categories, theme)</li>
+      <li>Track your learning progress and maintain your streak</li>
+      <li>Send daily fact notifications at your preferred time</li>
+      <li>Remember your saved facts across app sessions</li>
+      <li>Display relevant advertisements through Google AdMob</li>
+      <li>Improve the app based on usage patterns</li>
+    </ul>
+    <div class="highlight-box">
+      <span class="icon">✅</span>
+      <span>We do <strong>not</strong> sell your personal information to any third party. We do <strong>not</strong> use your data for any purpose other than what is described in this policy.</span>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section" id="s3">
+    <div class="section-number">03</div>
+    <h2>Third-Party Services (AdMob & Google)</h2>
+    <p>FactZap uses <strong style="color:var(--text);">Google AdMob</strong> to display advertisements. AdMob may collect and use data to show you personalised ads based on your interests.</p>
+    <p>Google's advertising services are governed by Google's own Privacy Policy. We encourage you to review it:</p>
+    <div class="highlight-box">
+      <span class="icon">🔗</span>
+      <span><a href="https://policies.google.com/privacy" target="_blank" style="color:var(--gold);">https://policies.google.com/privacy</a></span>
+    </div>
+    <p>AdMob may use the following data:</p>
+    <ul>
+      <li>Advertising ID (GAID on Android)</li>
+      <li>Device information and OS version</li>
+      <li>Approximate location (country/region level)</li>
+      <li>App usage and interaction data</li>
+    </ul>
+    <p>You can opt out of personalised advertising at any time by going to: <strong style="color:var(--text);">Android Settings → Google → Ads → Opt out of Ads Personalisation.</strong></p>
+
+    <p>FactZap also uses the following Google services:</p>
+    <ul>
+      <li><strong style="color:var(--text);">Google Play Services</strong> — app distribution and updates</li>
+      <li><strong style="color:var(--text);">Firebase / Google Analytics</strong> — anonymous usage analytics (if enabled)</li>
+    </ul>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section" id="s4">
+    <div class="section-number">04</div>
+    <h2>Data Storage</h2>
+    <p>All user preferences, progress data, and saved content are stored exclusively in <strong style="color:var(--text);">local device storage</strong> (localStorage / SharedPreferences).</p>
+    <ul>
+      <li>No user account or registration is required</li>
+      <li>No data is uploaded to AByte Studio servers</li>
+      <li>Data is tied to your device and app installation</li>
+      <li>Uninstalling the app permanently deletes all locally stored data</li>
+    </ul>
+    <div class="highlight-box">
+      <span class="icon">📱</span>
+      <span>Your data lives on <strong>your device only</strong>. If you uninstall FactZap, all your streaks, saved facts, and preferences will be permanently deleted.</span>
+    </div>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section" id="s5">
+    <div class="section-number">05</div>
+    <h2>Children's Privacy</h2>
+    <p>FactZap is designed for a general audience and is suitable for users of all ages. The app does not contain adult content, violence, or inappropriate material.</p>
+    <p>We do <strong style="color:var(--text);">not knowingly collect personal information from children under the age of 13</strong>. The app does not require any personal information to function — only an optional display name chosen by the user.</p>
+    <p>If you are a parent or guardian and believe your child has provided personal information, please contact us immediately at <a href="mailto:asadb4514@gmail.com" style="color:var(--gold);">asadb4514@gmail.com</a> and we will take appropriate action.</p>
+    <p>Google AdMob's child-directed settings have been considered in our ad implementation in compliance with COPPA and Google Play's Families Policy.</p>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section" id="s6">
+    <div class="section-number">06</div>
+    <h2>Your Rights & Data Deletion</h2>
+    <p>Since all data is stored locally on your device, you are in full control of your data at all times.</p>
+
+    <p><strong style="color:var(--text);">To delete your data:</strong></p>
+    <ul>
+      <li><strong>Clear app data:</strong> Go to Android Settings → Apps → FactZap → Storage → Clear Data</li>
+      <li><strong>Uninstall the app:</strong> This permanently removes all locally stored data</li>
+    </ul>
+
+    <p><strong style="color:var(--text);">Regarding advertising data:</strong></p>
+    <p>To reset or delete your advertising ID and opt out of personalised ads:</p>
+    <ul>
+      <li>Go to <strong style="color:var(--text);">Android Settings → Google → Ads</strong></li>
+      <li>Select <strong style="color:var(--text);">Reset Advertising ID</strong> or <strong style="color:var(--text);">Opt out of Ads Personalisation</strong></li>
+    </ul>
+
+    <p>For any additional requests regarding your data, please contact us directly.</p>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section" id="s7">
+    <div class="section-number">07</div>
+    <h2>Data Security</h2>
+    <p>We take data security seriously. Since FactZap does not transmit personal user data to external servers, the primary security of your data depends on the security of your Android device.</p>
+    <p>We recommend:</p>
+    <ul>
+      <li>Keeping your Android device locked with a PIN, password, or biometric</li>
+      <li>Keeping your Android OS updated to the latest version</li>
+      <li>Only downloading apps from the official Google Play Store</li>
+    </ul>
+    <p>While we strive to use commercially acceptable means to protect your information, no method of electronic storage or transmission is 100% secure. We cannot guarantee absolute security.</p>
+  </div>
+
+  <!-- Section 8 -->
+  <div class="section" id="s8">
+    <div class="section-number">08</div>
+    <h2>Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated effective date. We encourage you to review this page periodically.</p>
+    <p>Continued use of FactZap after any changes to this policy constitutes your acceptance of the updated terms.</p>
+    <div class="highlight-box">
+      <span class="icon">📬</span>
+      <span>For significant changes, we will notify you via an in-app notification or update note on the Google Play Store listing.</span>
+    </div>
+  </div>
+
+  <!-- Section 9 -->
+  <div class="section" id="s9">
+    <div class="section-number">09</div>
+    <h2>Contact Us</h2>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your data, please contact us:</p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <span class="contact-label">Developer</span>
+        <span class="contact-value">AByte Studio</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Name</span>
+        <span class="contact-value">Asadullah</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:asadb4514@gmail.com">asadb4514@gmail.com</a></span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Country</span>
+        <span class="contact-value">Pakistan 🇵🇰</span>
+      </div>
+    </div>
+    <p style="margin-top:16px;">We aim to respond to all inquiries within <strong style="color:var(--text);">3–5 business days.</strong></p>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025–2026 <strong>AByte Studio</strong> · Asadullah · Pakistan</p>
+  <p style="margin-top:8px;">FactZap — Learn Something New Every Day 🧠</p>
+  <p style="margin-top:16px; font-size:11px; color:#555;">
+    This privacy policy was last reviewed in May 2026.
+    FactZap is published on the Google Play Store under developer account AByte Studio.
+  </p>
+</footer>
+
+</body>
+</html>
